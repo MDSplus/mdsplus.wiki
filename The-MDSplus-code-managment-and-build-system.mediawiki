@@ -363,4 +363,47 @@ Now push it back to github stable
  To git@github.com:MDSplus/mdsplus.git
     7cd81bc..07109a7  stable -> stable
 
+== When push fails with a message about non fast-forward ==
+After doing some updates a push back to origin may sometimes say:
+ $ git push
+ To git@github.com:MDSplus/mdsplus.git
+  ! [rejected]        alpha -> alpha (non-fast-forward)
+ error: failed to push some refs to 'git@github.com:MDSplus/mdsplus.git'
+ To prevent you from losing history, non-fast-forward updates were rejected
+ Merge the remote changes before pushing again.  See the 'Note about
+ fast-forwards' section of 'git push --help' for details.
+To fix this you might think a git merge origin alpha would be in order, but this just says that
+everything is up to date:
+ $ git merge origin alpha
+ Already up-to-date. Yeeah!
+What is needed is a git pull:
+ $ git pull
+ remote: Counting objects: 33, done.
+ remote: Compressing objects: 100% (24/24), done.
+ remote: Total 33 (delta 22), reused 20 (delta 9)
+ Unpacking objects: 100% (33/33), done.
+ From github.com:MDSplus/mdsplus
+    1a022a9..23affa6  alpha      -> origin/alpha
+    7b5941c..48de130  stable     -> origin/stable
+  * [new tag]         alpha_release-6-3-426 -> alpha_release-6-3-426
+  * [new tag]         stable_release-6-1-65 -> stable_release-6-1-65
+ Merge made by recursive.
+  ChangeLog         |92414 +++++++++++++++++++++++++++--------------------------
+  deploy/release.py |    8 +-
+  2 files changed, 46228 insertions(+), 46194 deletions(-)
+Then you can check the status and push:
+ $ git status
+ # On branch alpha
+ # Your branch is ahead of 'origin/alpha' by 2 commits.
+ #
+ nothing to commit (working directory clean)
+ $ git push
+ Counting objects: 8, done.
+ Delta compression using up to 2 threads.
+ Compressing objects: 100% (5/5), done.
+ Writing objects: 100% (5/5), 689 bytes, done.
+ Total 5 (delta 3), reused 0 (delta 0)
+ To git@github.com:MDSplus/mdsplus.git
+    23affa6..7098fc9  alpha -> alpha
+
 = MDSplus Packaging =

@@ -1,0 +1,1 @@
+[Open MDSplus  discussion IAEA 11th Greifswald GERMANY](https://docs.google.com/presentation/d/1fuf2Btpj7Xde4QUKU6eyK-r_uQmhJJoEju_0EDrVGrA/pub?start=false&loop=false&delayms=3000)

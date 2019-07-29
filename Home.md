@@ -9,6 +9,8 @@ Developed jointly by the Massachusetts Institute of Technology, the Fusion Resea
 
 The MDSplus developers hope that MDSplus may prove to be a valuable tool for research at your site.
 
+For more information visit http://www.mdsplus.org
+
 ## News
 * MDSplus is now on github https://github.com/MDSplus/mdsplus
 * MDSplus is being built with Docker
